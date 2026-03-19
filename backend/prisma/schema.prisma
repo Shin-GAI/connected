@@ -1,0 +1,149 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ChainMode {
+  PULSE
+  CHAIN
+}
+
+enum ChainStatus {
+  ACTIVE
+  ENDED_REST
+  ENDED_TIMEOUT
+  ENDED_NATURAL
+}
+
+enum HopStatus {
+  PENDING
+  PASSED
+  RESTED
+  TIMED_OUT
+}
+
+model User {
+  id             String    @id @default(cuid())
+  deviceIdHash   String    @unique
+  countryCode    String?
+  pushToken      String?
+  pushOptIn      Boolean   @default(false)
+  lastActiveAt   DateTime  @default(now())
+  dailyWrapShown DateTime?
+  createdAt      DateTime  @default(now())
+
+  sentSentences Sentence[] @relation("SentenceSender")
+  hopsReceived  Hop[]      @relation("HopRecipient")
+  reports       Report[]
+  dailyStats    DailyStats[]
+
+  @@index([lastActiveAt])
+  @@index([countryCode])
+}
+
+model Sentence {
+  id        String   @id @default(cuid())
+  text      String   @db.VarChar(100)
+  senderId  String
+  sender    User     @relation("SentenceSender", fields: [senderId], references: [id])
+  flagged   Boolean  @default(false)
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  chains Chain[]
+
+  @@index([senderId])
+  @@index([expiresAt])
+}
+
+model Chain {
+  id              String      @id @default(cuid())
+  sentenceId      String
+  sentence        Sentence    @relation(fields: [sentenceId], references: [id])
+  mode            ChainMode
+  status          ChainStatus @default(ACTIVE)
+  branchFactor    Int         @default(3)
+  actionWindowSec Int         @default(600)
+  createdAt       DateTime    @default(now())
+  endedAt         DateTime?
+
+  hops       Hop[]
+  dailyStats DailyStats[]
+
+  @@index([sentenceId])
+  @@index([status, createdAt])
+}
+
+model Hop {
+  id          String    @id @default(cuid())
+  chainId     String
+  chain       Chain     @relation(fields: [chainId], references: [id])
+  recipientId String
+  recipient   User      @relation("HopRecipient", fields: [recipientId], references: [id])
+  parentHopId String?
+  parentHop   Hop?      @relation("HopTree", fields: [parentHopId], references: [id])
+  children    Hop[]     @relation("HopTree")
+  depth       Int       @default(0)
+  countryCode String?
+  status      HopStatus @default(PENDING)
+  createdAt   DateTime  @default(now())
+  expiresAt   DateTime
+  actedAt     DateTime?
+
+  reports Report[]
+
+  @@index([chainId, status])
+  @@index([recipientId, status])
+  @@index([expiresAt, status])
+  @@index([parentHopId])
+}
+
+model DailyStats {
+  id                 String   @id @default(cuid())
+  userId             String
+  user               User     @relation(fields: [userId], references: [id])
+  chainId            String
+  chain              Chain    @relation(fields: [chainId], references: [id])
+  sentPeopleCount    Int      @default(0)
+  sentCountries      String[]
+  carriedPeopleCount Int      @default(0)
+  carriedCountries   String[]
+  computedAt         DateTime @default(now())
+  expiresAt          DateTime
+
+  @@unique([userId, chainId])
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Report {
+  id         String    @id @default(cuid())
+  hopId      String
+  hop        Hop       @relation(fields: [hopId], references: [id])
+  reporterId String
+  reporter   User      @relation(fields: [reporterId], references: [id])
+  reason     String    @db.VarChar(200)
+  createdAt  DateTime  @default(now())
+  resolvedAt DateTime?
+
+  @@index([hopId])
+  @@index([createdAt])
+}
+
+model Event {
+  id        BigInt   @id @default(autoincrement())
+  type      String
+  chainId   String?
+  hopId     String?
+  userId    String?
+  country   String?
+  payload   Json?
+  createdAt DateTime @default(now())
+
+  @@index([chainId])
+  @@index([type, createdAt])
+}
