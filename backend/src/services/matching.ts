@@ -12,8 +12,9 @@ export interface MatchCandidate {
 /**
  * Scores a candidate user for selection as next hop recipient.
  * Higher score = more likely to be selected.
+ * Exported for unit testing.
  */
-function scoreCandidate(
+export function scoreCandidate(
   user: { id: string; countryCode: string | null; lastActiveAt: Date },
   visitedCountries: string[]
 ): number {

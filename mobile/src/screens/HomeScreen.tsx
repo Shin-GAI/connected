@@ -22,12 +22,15 @@ export function HomeScreen() {
 
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
-  const refresh = useCallback(async () => {
+  // Use refs so the interval always calls the latest version of each function
+  // without needing to restart the interval when dependencies change.
+  const refreshRef = useRef(async () => {})
+  const pollMapRef = useRef(async () => {})
+
+  refreshRef.current = async () => {
     try {
       const me = await getMe()
       setUser(me)
-
-      // Check daily wrap (only if not already shown)
       if (me.dailyWrapReady && !dailyWrap) {
         const wrap = await getDailyWrap()
         if (wrap) setDailyWrap(wrap)
@@ -35,9 +38,9 @@ export function HomeScreen() {
     } catch {
       // Offline — silent
     }
-  }, [dailyWrap])
+  }
 
-  const pollMap = useCallback(async () => {
+  pollMapRef.current = async () => {
     try {
       const result = await getRecentMapHops(mapSince)
       for (const hop of result.hops) {
@@ -47,21 +50,21 @@ export function HomeScreen() {
     } catch {
       // Offline — silent
     }
-  }, [mapSince])
+  }
 
   useEffect(() => {
-    refresh()
-    pollMap()
+    refreshRef.current()
+    pollMapRef.current()
 
     pollRef.current = setInterval(() => {
-      refresh()
-      pollMap()
+      refreshRef.current()
+      pollMapRef.current()
     }, POLL_INTERVAL_MS)
 
     return () => {
       if (pollRef.current) clearInterval(pollRef.current)
     }
-  }, [])
+  }, []) // empty deps: interval starts once, refs stay current
 
   const handleFAB = useCallback(() => {
     if (user?.hasActiveChain) {
