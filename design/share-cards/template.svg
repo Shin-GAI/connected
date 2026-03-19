@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1080 1080" width="1080" height="1080"
+     role="img" aria-label="connected. share card">
+
+  <!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║  connected. — Share Card Template                           ║
+  ║  Canvas: 1080 × 1080 px  (1:1 square, 72 dpi → 15 × 15 in) ║
+  ║  Replace all {{PLACEHOLDER}} tokens before rendering.       ║
+  ║  Trace bezier formula: see tokens.json → trace.             ║
+  ╚══════════════════════════════════════════════════════════════╝
+
+  DYNAMIC VALUES
+  ──────────────
+  {{SENTENCE_LINE_1}}   First line of sentence (with opening " )
+  {{SENTENCE_LINE_2}}   Second line, if needed (omit <text> if 1-line)
+  {{SENTENCE_LINE_3}}   Third line, if needed (include closing " on last line)
+  {{SENTENCE_Y_1}}      Baseline y for line 1  → see tokens.json sentenceZone.baselineByLines
+  {{SENTENCE_Y_2}}      Baseline y for line 2
+  {{SENTENCE_Y_3}}      Baseline y for line 3
+  {{TRACE_PATH_D}}      SVG path d="…" for the country trace bezier
+  {{DOT_N_X/Y}}         X, Y center of each waypoint dot (N = 1..MAX)
+  {{CC_N}}              2-letter ISO country code label for dot N
+  {{COUNTRY_COUNT}}     Integer — number of unique countries reached
+  {{HOUR_COUNT}}        Integer — hours since chain was thrown
+  {{COPY_LINE}}         Chosen copy variant with N/M/H substituted
+  {{COUNTRY_SEQUENCE}}  Full chain in order, e.g. "KR · JP · SG · IN"
+  -->
+
+  <!-- ── BACKGROUND ─────────────────────────────────────────── -->
+  <rect width="1080" height="1080" fill="#080808"/>
+
+  <!-- ── HEADER ─────────────────────────────────────────────── -->
+  <!-- Wordmark  x=80  y=52  17px sans, muted -->
+  <text x="80" y="52"
+        font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="17" font-weight="400" letter-spacing="0.05em"
+        fill="#4A4845">connected.</text>
+
+  <!-- Top hairline rule  y=72  stroke rule -->
+  <line x1="80" y1="72" x2="1000" y2="72"
+        stroke="#181816" stroke-width="1"/>
+
+  <!-- ── SENTENCE ZONE  (y 72 → 440) ───────────────────────── -->
+  <!--
+    1-line  → single <text> at y={{SENTENCE_Y_1}}
+    2-lines → two <text> elements at y=242, y=314
+    3-lines → three <text> elements at y=195, y=267, y=339
+    Font: Georgia italic 54px / 72px leading. Max width: 860px.
+    Align: text-anchor="middle" x="540"
+  -->
+
+  <!-- LINE 1 (always present — includes opening " ) -->
+  <text x="540" y="{{SENTENCE_Y_1}}"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="54" font-style="italic" font-weight="400"
+        text-anchor="middle" fill="#EDEBE6">{{SENTENCE_LINE_1}}</text>
+
+  <!-- LINE 2 (include only if sentence wraps to 2+ lines) -->
+  <text x="540" y="{{SENTENCE_Y_2}}"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="54" font-style="italic" font-weight="400"
+        text-anchor="middle" fill="#EDEBE6">{{SENTENCE_LINE_2}}</text>
+
+  <!-- LINE 3 (include only if sentence wraps to 3 lines — includes closing " ) -->
+  <!-- <text x="540" y="{{SENTENCE_Y_3}}" … >{{SENTENCE_LINE_3}}</text> -->
+
+  <!-- ── ACCENT RULE  y=440 ─────────────────────────────────── -->
+  <line x1="80" y1="440" x2="1000" y2="440"
+        stroke="#C9A96E" stroke-width="1.5"/>
+
+  <!-- ── MAP TRACE ZONE  (y 460 → 545) ────────────────────── -->
+  <!--
+    Bezier path through N country waypoints.
+    Dots vary in Y (range 468–515) for organic movement.
+    All labels sit on flat baseline y=530.
+    Origin dot (first country) is larger and accent-filled.
+
+    Trace path d="{{TRACE_PATH_D}}"
+    Computed via Catmull-Rom formula in tokens.json → trace.
+  -->
+
+  <!-- Bezier path -->
+  <path d="{{TRACE_PATH_D}}"
+        fill="none"
+        stroke="#383836" stroke-width="1.5"
+        stroke-dasharray="5 10"
+        stroke-linecap="round"/>
+
+  <!-- ── DOTS (repeat pattern for each waypoint) ───────────── -->
+  <!-- Origin dot — accent, r=7 -->
+  <circle cx="{{DOT_1_X}}" cy="{{DOT_1_Y}}" r="7" fill="#C9A96E"/>
+  <!-- Waypoint dot — light, r=4.5, opacity 0.7 -->
+  <circle cx="{{DOT_2_X}}" cy="{{DOT_2_Y}}" r="4.5" fill="#EDEBE6" opacity="0.7"/>
+  <circle cx="{{DOT_3_X}}" cy="{{DOT_3_Y}}" r="4.5" fill="#EDEBE6" opacity="0.7"/>
+  <circle cx="{{DOT_4_X}}" cy="{{DOT_4_Y}}" r="4.5" fill="#EDEBE6" opacity="0.7"/>
+  <circle cx="{{DOT_5_X}}" cy="{{DOT_5_Y}}" r="4.5" fill="#EDEBE6" opacity="0.7"/>
+  <!-- Add/remove circle elements to match country count (max ~8 readable) -->
+
+  <!-- ── COUNTRY CODE LABELS  y=530 ────────────────────────── -->
+  <!-- 12px Menlo monospace, muted, text-anchor="middle" -->
+  <text x="{{DOT_1_X}}" y="530"
+        font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="12" text-anchor="middle" fill="#4A4845">{{CC_1}}</text>
+  <text x="{{DOT_2_X}}" y="530"
+        font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="12" text-anchor="middle" fill="#4A4845">{{CC_2}}</text>
+  <text x="{{DOT_3_X}}" y="530"
+        font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="12" text-anchor="middle" fill="#4A4845">{{CC_3}}</text>
+  <text x="{{DOT_4_X}}" y="530"
+        font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="12" text-anchor="middle" fill="#4A4845">{{CC_4}}</text>
+  <text x="{{DOT_5_X}}" y="530"
+        font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="12" text-anchor="middle" fill="#4A4845">{{CC_5}}</text>
+
+  <!-- ── STATS ZONE  (y 618 → 688) ─────────────────────────── -->
+  <!-- Vertical separator between left and right stat columns -->
+  <line x1="540" y1="618" x2="540" y2="688"
+        stroke="#181816" stroke-width="1"/>
+
+  <!-- LEFT COLUMN — x=310  (country count) -->
+  <!-- Number  72px, weight 300, baseline y=658 -->
+  <text x="310" y="658"
+        font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="72" font-weight="300"
+        text-anchor="middle" fill="#EDEBE6">{{COUNTRY_COUNT}}</text>
+  <!-- Label  12px, tracked, baseline y=678 -->
+  <text x="310" y="678"
+        font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="12" font-weight="400" letter-spacing="0.22em"
+        text-anchor="middle" fill="#4A4845">COUNTRIES</text>
+
+  <!-- RIGHT COLUMN — x=770  (hours elapsed) -->
+  <!-- Number  72px, weight 300, baseline y=658 -->
+  <text x="770" y="658"
+        font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="72" font-weight="300"
+        text-anchor="middle" fill="#EDEBE6">{{HOUR_COUNT}}</text>
+  <!-- Label  12px, tracked, baseline y=678 -->
+  <text x="770" y="678"
+        font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="12" font-weight="400" letter-spacing="0.22em"
+        text-anchor="middle" fill="#4A4845">HRS</text>
+
+  <!-- ── COPY LINE  y=742 ───────────────────────────────────── -->
+  <!-- Georgia italic 21px, muted. Pick one copy variant from tokens.json. -->
+  <text x="540" y="742"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="21" font-style="italic"
+        text-anchor="middle" fill="#4A4845">{{COPY_LINE}}</text>
+
+  <!-- ── JOURNEY ROW  y=906 ────────────────────────────────── -->
+  <!-- Accent-colored monospace country code sequence. -->
+  <!-- E.g.: "KR · JP · SG · IN · AE · GB"               -->
+  <text x="540" y="906"
+        font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="13" letter-spacing="0.18em"
+        text-anchor="middle" fill="#C9A96E">{{COUNTRY_SEQUENCE}}</text>
+
+  <!-- ── FOOTER RULE + WORDMARK ─────────────────────────────── -->
+  <line x1="80" y1="952" x2="1000" y2="952"
+        stroke="#181816" stroke-width="1"/>
+
+  <text x="540" y="1000"
+        font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="14" letter-spacing="0.1em"
+        text-anchor="middle" fill="#282826">connected.app</text>
+
+</svg>

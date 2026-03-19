@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1080 1080" width="1080" height="1080"
+     role="img" aria-label=""This too shall pass." — reached 6 countries in 3 hours">
+
+  <!--
+  SAMPLE 1 — THE SPRINT
+  ─────────────────────
+  Sentence:  "This too shall pass."
+  People:    8
+  Countries: 6  (KR → JP → SG → IN → AE → GB)
+  Hours:     3
+  Copy:      "8 people. No algorithm. Just passing it on."
+  Layout:    1-line sentence → y=295
+  -->
+
+  <!-- Background -->
+  <rect width="1080" height="1080" fill="#080808"/>
+
+  <!-- Top hairline rule -->
+  <line x1="80" y1="72" x2="1000" y2="72" stroke="#181816" stroke-width="1"/>
+
+  <!-- Wordmark -->
+  <text x="80" y="52"
+        font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="17" font-weight="400" letter-spacing="0.05em"
+        fill="#4A4845">connected.</text>
+
+  <!-- ── SENTENCE (1 line, y=295) ──────────────────────────── -->
+  <text x="540" y="295"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="54" font-style="italic" font-weight="400"
+        text-anchor="middle" fill="#EDEBE6">&#x201C;This too shall pass.&#x201D;</text>
+
+  <!-- ── ACCENT RULE ────────────────────────────────────────── -->
+  <line x1="80" y1="440" x2="1000" y2="440" stroke="#C9A96E" stroke-width="1.5"/>
+
+  <!-- ── MAP TRACE  (6 countries) ──────────────────────────── -->
+  <!--
+    Waypoints (x, y):
+      KR (140, 495)  JP (300, 468)  SG (460, 515)
+      IN (620, 472)  AE (780, 502)  GB (940, 490)
+
+    Catmull-Rom cubic Bézier through all 6 points:
+      Seg 0→1: C 193,486  247,465  300,468
+      Seg 1→2: C 353,471  407,514  460,515
+      Seg 2→3: C 513,516  567,474  620,472
+      Seg 3→4: C 673,474  727,499  780,502
+      Seg 4→5: C 833,505  887,486  940,490
+  -->
+  <path d="M 140,495
+           C 193,486 247,465 300,468
+           C 353,471 407,514 460,515
+           C 513,516 567,474 620,472
+           C 673,474 727,499 780,502
+           C 833,505 887,486 940,490"
+        fill="none"
+        stroke="#383836" stroke-width="1.5"
+        stroke-dasharray="5 10"
+        stroke-linecap="round"/>
+
+  <!-- Origin dot: KR — accent, r=7 -->
+  <circle cx="140" cy="495" r="7" fill="#C9A96E"/>
+  <!-- Waypoint dots -->
+  <circle cx="300" cy="468" r="4.5" fill="#EDEBE6" opacity="0.7"/>
+  <circle cx="460" cy="515" r="4.5" fill="#EDEBE6" opacity="0.7"/>
+  <circle cx="620" cy="472" r="4.5" fill="#EDEBE6" opacity="0.7"/>
+  <circle cx="780" cy="502" r="4.5" fill="#EDEBE6" opacity="0.7"/>
+  <circle cx="940" cy="490" r="4.5" fill="#EDEBE6" opacity="0.7"/>
+
+  <!-- Country code labels  y=530 -->
+  <text x="140" y="530" font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="12" text-anchor="middle" fill="#4A4845">KR</text>
+  <text x="300" y="530" font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="12" text-anchor="middle" fill="#4A4845">JP</text>
+  <text x="460" y="530" font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="12" text-anchor="middle" fill="#4A4845">SG</text>
+  <text x="620" y="530" font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="12" text-anchor="middle" fill="#4A4845">IN</text>
+  <text x="780" y="530" font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="12" text-anchor="middle" fill="#4A4845">AE</text>
+  <text x="940" y="530" font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="12" text-anchor="middle" fill="#4A4845">GB</text>
+
+  <!-- ── STATS ──────────────────────────────────────────────── -->
+  <line x1="540" y1="618" x2="540" y2="688" stroke="#181816" stroke-width="1"/>
+
+  <!-- Countries -->
+  <text x="310" y="658"
+        font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="72" font-weight="300"
+        text-anchor="middle" fill="#EDEBE6">6</text>
+  <text x="310" y="678"
+        font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="12" font-weight="400" letter-spacing="0.22em"
+        text-anchor="middle" fill="#4A4845">COUNTRIES</text>
+
+  <!-- Hours -->
+  <text x="770" y="658"
+        font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="72" font-weight="300"
+        text-anchor="middle" fill="#EDEBE6">3</text>
+  <text x="770" y="678"
+        font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="12" font-weight="400" letter-spacing="0.22em"
+        text-anchor="middle" fill="#4A4845">HRS</text>
+
+  <!-- ── COPY LINE ──────────────────────────────────────────── -->
+  <text x="540" y="742"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="21" font-style="italic"
+        text-anchor="middle" fill="#4A4845">8 people. No algorithm. Just passing it on.</text>
+
+  <!-- ── JOURNEY ROW ────────────────────────────────────────── -->
+  <text x="540" y="906"
+        font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="13" letter-spacing="0.18em"
+        text-anchor="middle" fill="#C9A96E">KR &#xB7; JP &#xB7; SG &#xB7; IN &#xB7; AE &#xB7; GB</text>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────── -->
+  <line x1="80" y1="952" x2="1000" y2="952" stroke="#181816" stroke-width="1"/>
+
+  <text x="540" y="1000"
+        font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="14" letter-spacing="0.1em"
+        text-anchor="middle" fill="#282826">connected.app</text>
+
+</svg>
