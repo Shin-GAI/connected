@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1080 1080" width="1080" height="1080"
+     role="img" aria-label=""Quiet kindness is the loudest thing." — reached 11 countries in 14 hours">
+
+  <!--
+  SAMPLE 3 — THE REACH
+  ────────────────────
+  Sentence:  "Quiet kindness is the loudest thing."
+  People:    34
+  Countries: 11  (DE FR ES IT TR JP KR AU NZ CA US)
+  Hours:     14
+  Copy:      "Carried across 11 countries by strangers."
+  Layout:    2-line sentence → y=242, 314
+  Trace:     7 waypoints shown (DE FR ES TR JP KR US) — abbreviated
+             Remaining 4 (IT AU NZ CA) implied by journey row
+  -->
+
+  <!-- Background -->
+  <rect width="1080" height="1080" fill="#080808"/>
+
+  <line x1="80" y1="72" x2="1000" y2="72" stroke="#181816" stroke-width="1"/>
+
+  <text x="80" y="52"
+        font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="17" font-weight="400" letter-spacing="0.05em"
+        fill="#4A4845">connected.</text>
+
+  <!-- ── SENTENCE (2 lines, y=242 / 314) ───────────────────── -->
+  <text x="540" y="242"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="54" font-style="italic" font-weight="400"
+        text-anchor="middle" fill="#EDEBE6">&#x201C;Quiet kindness is the</text>
+
+  <text x="540" y="314"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="54" font-style="italic" font-weight="400"
+        text-anchor="middle" fill="#EDEBE6">loudest thing.&#x201D;</text>
+
+  <!-- ── ACCENT RULE ────────────────────────────────────────── -->
+  <line x1="80" y1="440" x2="1000" y2="440" stroke="#C9A96E" stroke-width="1.5"/>
+
+  <!-- ── MAP TRACE  (7 waypoints, tight spacing) ───────────── -->
+  <!--
+    Waypoints (x, y):
+      DE (100, 490)  FR (240, 468)  ES (380, 512)  TR (540, 484)
+      JP (680, 508)  KR (820, 474)  US (960, 492)
+
+    Catmull-Rom cubic Bézier:
+      Seg 0→1: C 147,483  193,464  240,468
+      Seg 1→2: C 287,472  330,509  380,512
+      Seg 2→3: C 430,515  490,485  540,484
+      Seg 3→4: C 590,483  633,510  680,508
+      Seg 4→5: C 727,506  773,477  820,474
+      Seg 5→6: C 867,471  913,498  960,492
+  -->
+  <path d="M 100,490
+           C 147,483 193,464 240,468
+           C 287,472 330,509 380,512
+           C 430,515 490,485 540,484
+           C 590,483 633,510 680,508
+           C 727,506 773,477 820,474
+           C 867,471 913,498 960,492"
+        fill="none"
+        stroke="#383836" stroke-width="1.5"
+        stroke-dasharray="5 10"
+        stroke-linecap="round"/>
+
+  <!-- Origin dot: DE — accent -->
+  <circle cx="100"  cy="490" r="7"   fill="#C9A96E"/>
+  <circle cx="240"  cy="468" r="4.5" fill="#EDEBE6" opacity="0.7"/>
+  <circle cx="380"  cy="512" r="4.5" fill="#EDEBE6" opacity="0.7"/>
+  <circle cx="540"  cy="484" r="4.5" fill="#EDEBE6" opacity="0.7"/>
+  <circle cx="680"  cy="508" r="4.5" fill="#EDEBE6" opacity="0.7"/>
+  <circle cx="820"  cy="474" r="4.5" fill="#EDEBE6" opacity="0.7"/>
+  <circle cx="960"  cy="492" r="4.5" fill="#EDEBE6" opacity="0.7"/>
+
+  <!-- Country code labels  y=530 -->
+  <text x="100"  y="530" font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="12" text-anchor="middle" fill="#4A4845">DE</text>
+  <text x="240"  y="530" font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="12" text-anchor="middle" fill="#4A4845">FR</text>
+  <text x="380"  y="530" font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="12" text-anchor="middle" fill="#4A4845">ES</text>
+  <text x="540"  y="530" font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="12" text-anchor="middle" fill="#4A4845">TR</text>
+  <text x="680"  y="530" font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="12" text-anchor="middle" fill="#4A4845">JP</text>
+  <text x="820"  y="530" font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="12" text-anchor="middle" fill="#4A4845">KR</text>
+  <text x="960"  y="530" font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="12" text-anchor="middle" fill="#4A4845">US</text>
+
+  <!-- ── STATS ──────────────────────────────────────────────── -->
+  <line x1="540" y1="618" x2="540" y2="688" stroke="#181816" stroke-width="1"/>
+
+  <text x="310" y="658"
+        font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="72" font-weight="300"
+        text-anchor="middle" fill="#EDEBE6">11</text>
+  <text x="310" y="678"
+        font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="12" font-weight="400" letter-spacing="0.22em"
+        text-anchor="middle" fill="#4A4845">COUNTRIES</text>
+
+  <text x="770" y="658"
+        font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="72" font-weight="300"
+        text-anchor="middle" fill="#EDEBE6">14</text>
+  <text x="770" y="678"
+        font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="12" font-weight="400" letter-spacing="0.22em"
+        text-anchor="middle" fill="#4A4845">HRS</text>
+
+  <!-- ── COPY LINE ──────────────────────────────────────────── -->
+  <text x="540" y="742"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="21" font-style="italic"
+        text-anchor="middle" fill="#4A4845">Carried across 11 countries by strangers.</text>
+
+  <!-- ── JOURNEY ROW (all 11 countries) ────────────────────── -->
+  <text x="540" y="906"
+        font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="13" letter-spacing="0.18em"
+        text-anchor="middle" fill="#C9A96E">DE &#xB7; FR &#xB7; ES &#xB7; IT &#xB7; TR &#xB7; JP &#xB7; KR &#xB7; AU &#xB7; NZ &#xB7; CA &#xB7; US</text>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────── -->
+  <line x1="80" y1="952" x2="1000" y2="952" stroke="#181816" stroke-width="1"/>
+
+  <text x="540" y="1000"
+        font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="14" letter-spacing="0.1em"
+        text-anchor="middle" fill="#282826">connected.app</text>
+
+</svg>

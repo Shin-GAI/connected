@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1080 1080" width="1080" height="1080"
+     role="img" aria-label=""Every stranger you'll never meet still shapes the world you live in." — reached 4 countries in 31 hours">
+
+  <!--
+  SAMPLE 2 — THE MARATHON
+  ───────────────────────
+  Sentence:  "Every stranger you'll never meet
+              still shapes the world you live in."
+  People:    19
+  Countries: 4  (US → MX → BR → AR)
+  Hours:     31
+  Copy:      "Sent once. Read 19 times. Still going."
+  Layout:    3-line sentence → y=195, 267, 339
+  -->
+
+  <!-- Background -->
+  <rect width="1080" height="1080" fill="#080808"/>
+
+  <line x1="80" y1="72" x2="1000" y2="72" stroke="#181816" stroke-width="1"/>
+
+  <text x="80" y="52"
+        font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="17" font-weight="400" letter-spacing="0.05em"
+        fill="#4A4845">connected.</text>
+
+  <!-- ── SENTENCE (3 lines, y=195 / 267 / 339) ─────────────── -->
+  <text x="540" y="195"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="54" font-style="italic" font-weight="400"
+        text-anchor="middle" fill="#EDEBE6">&#x201C;Every stranger you&#x2019;ll never</text>
+
+  <text x="540" y="267"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="54" font-style="italic" font-weight="400"
+        text-anchor="middle" fill="#EDEBE6">meet still shapes the world</text>
+
+  <text x="540" y="339"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="54" font-style="italic" font-weight="400"
+        text-anchor="middle" fill="#EDEBE6">you live in.&#x201D;</text>
+
+  <!-- ── ACCENT RULE ────────────────────────────────────────── -->
+  <line x1="80" y1="440" x2="1000" y2="440" stroke="#C9A96E" stroke-width="1.5"/>
+
+  <!-- ── MAP TRACE  (4 countries, wider spacing) ───────────── -->
+  <!--
+    Waypoints (x, y):
+      US (180, 490)  MX (400, 512)  BR (680, 488)  AR (900, 504)
+
+    Catmull-Rom cubic Bézier:
+      Seg 0→1: C 253,497  317,512  400,512
+      Seg 1→2: C 483,512  597,489  680,488
+      Seg 2→3: C 763,489  827,499  900,504
+  -->
+  <path d="M 180,490
+           C 253,497 317,512 400,512
+           C 483,512 597,489 680,488
+           C 763,489 827,499 900,504"
+        fill="none"
+        stroke="#383836" stroke-width="1.5"
+        stroke-dasharray="5 10"
+        stroke-linecap="round"/>
+
+  <!-- Origin dot: US — accent -->
+  <circle cx="180" cy="490" r="7" fill="#C9A96E"/>
+  <circle cx="400" cy="512" r="4.5" fill="#EDEBE6" opacity="0.7"/>
+  <circle cx="680" cy="488" r="4.5" fill="#EDEBE6" opacity="0.7"/>
+  <circle cx="900" cy="504" r="4.5" fill="#EDEBE6" opacity="0.7"/>
+
+  <!-- Country code labels  y=530 -->
+  <text x="180" y="530" font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="12" text-anchor="middle" fill="#4A4845">US</text>
+  <text x="400" y="530" font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="12" text-anchor="middle" fill="#4A4845">MX</text>
+  <text x="680" y="530" font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="12" text-anchor="middle" fill="#4A4845">BR</text>
+  <text x="900" y="530" font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="12" text-anchor="middle" fill="#4A4845">AR</text>
+
+  <!-- ── STATS ──────────────────────────────────────────────── -->
+  <line x1="540" y1="618" x2="540" y2="688" stroke="#181816" stroke-width="1"/>
+
+  <text x="310" y="658"
+        font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="72" font-weight="300"
+        text-anchor="middle" fill="#EDEBE6">4</text>
+  <text x="310" y="678"
+        font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="12" font-weight="400" letter-spacing="0.22em"
+        text-anchor="middle" fill="#4A4845">COUNTRIES</text>
+
+  <text x="770" y="658"
+        font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="72" font-weight="300"
+        text-anchor="middle" fill="#EDEBE6">31</text>
+  <text x="770" y="678"
+        font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="12" font-weight="400" letter-spacing="0.22em"
+        text-anchor="middle" fill="#4A4845">HRS</text>
+
+  <!-- ── COPY LINE ──────────────────────────────────────────── -->
+  <text x="540" y="742"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="21" font-style="italic"
+        text-anchor="middle" fill="#4A4845">Sent once. Read 19 times. Still going.</text>
+
+  <!-- ── JOURNEY ROW ────────────────────────────────────────── -->
+  <text x="540" y="906"
+        font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="13" letter-spacing="0.18em"
+        text-anchor="middle" fill="#C9A96E">US &#xB7; MX &#xB7; BR &#xB7; AR</text>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────── -->
+  <line x1="80" y1="952" x2="1000" y2="952" stroke="#181816" stroke-width="1"/>
+
+  <text x="540" y="1000"
+        font-family="Menlo, 'Courier New', Courier, monospace"
+        font-size="14" letter-spacing="0.1em"
+        text-anchor="middle" fill="#282826">connected.app</text>
+
+</svg>
