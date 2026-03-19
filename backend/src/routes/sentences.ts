@@ -80,6 +80,7 @@ export async function sentencesRoutes(app: FastifyInstance): Promise<void> {
     return reply.code(201).send({
       sentenceId: sentence.id,
       chainId: chain.id,
+      sentenceText: sentence.text,
       mode,
       expiresAt: sentence.expiresAt.toISOString(),
       initialRecipientCount: chainConfig.branchFactor,
@@ -138,6 +139,7 @@ export async function sentencesRoutes(app: FastifyInstance): Promise<void> {
     return reply.send({
       sentenceId: sentence.id,
       chainId: chain.id,
+      sentenceText: sentence.text,
       mode: chain.mode,
       status: chain.status,
       expiresAt: sentence.expiresAt.toISOString(),

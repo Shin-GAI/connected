@@ -14,7 +14,7 @@ export function WatchScreen() {
   const route = useRoute<any>()
   const { sentenceId } = route.params ?? {}
 
-  const { activeChain, setWatchData } = useAppStore()
+  const { activeChain, lastSentenceText, setWatchData } = useAppStore()
   const [data, setData] = useState<WatchData | null>(null)
   const [loading, setLoading] = useState(true)
   const [timeLeft, setTimeLeft] = useState('')
@@ -91,9 +91,8 @@ export function WatchScreen() {
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         {/* Sentence text */}
         <View style={styles.sentenceCard}>
-          <Text style={styles.sentenceText}>{data && '"'}{data.stats && data.stats.peopleReached >= 0 ? data.stats.peopleReached : ''}</Text>
           <Text style={styles.sentenceText}>
-            "{activeChain?.sentenceId ? '…' : data.pathCountries[0] ?? '…'}"
+            "{data.sentenceText ?? lastSentenceText ?? '…'}"
           </Text>
         </View>
 

@@ -11,6 +11,7 @@ import { ReceiveScreen } from './src/screens/ReceiveScreen'
 import { RestConfirmScreen } from './src/screens/RestConfirmScreen'
 import { EndChainScreen } from './src/screens/EndChainScreen'
 import { SettingsScreen } from './src/screens/SettingsScreen'
+import { ReportModalScreen } from './src/screens/ReportModalScreen'
 import { rehydrateStore } from './src/store/appStore'
 
 const Stack = createNativeStackNavigator()
@@ -60,6 +61,11 @@ export default function App() {
             />
             <Stack.Screen name="EndChain" component={EndChainScreen} />
             <Stack.Screen name="Settings" component={SettingsScreen} />
+            <Stack.Screen
+              name="ReportModal"
+              component={ReportModalScreen}
+              options={{ animation: 'slide_from_bottom', presentation: 'modal' }}
+            />
           </Stack.Navigator>
         </NavigationContainer>
       </SafeAreaProvider>

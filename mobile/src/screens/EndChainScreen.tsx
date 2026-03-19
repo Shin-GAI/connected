@@ -17,7 +17,7 @@ export function EndChainScreen() {
 
   const [shareCard, setShareCard] = useState<ShareCardData | null>(null)
   const [loading, setLoading] = useState(true)
-  const { watchData, activeChain, setActiveChain } = useAppStore()
+  const { watchData, lastSentenceText, setActiveChain } = useAppStore()
 
   useEffect(() => {
     if (chainId) {
@@ -64,10 +64,10 @@ export function EndChainScreen() {
       </View>
 
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        {/* Sentence (if still available from watchData) */}
+        {/* Sentence text — from watchData or persisted lastSentenceText */}
         <View style={styles.sentenceCard}>
           <Text style={styles.sentenceText} numberOfLines={4}>
-            "{watchData?.pathCountries?.join(' → ') ? '…' : '…'}"
+            "{watchData?.sentenceText ?? lastSentenceText ?? '…'}"
           </Text>
         </View>
 

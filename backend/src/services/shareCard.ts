@@ -119,8 +119,10 @@ export async function generateShareCard(chainId: string): Promise<string | null>
   }
 }
 
+// Use a loose type to avoid pulling in @types/node-canvas globally
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function wrapText(
-  ctx: CanvasRenderingContext2D,
+  ctx: any,
   text: string,
   x: number,
   y: number,

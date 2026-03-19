@@ -98,6 +98,7 @@ export async function getDailyWrap(): Promise<DailyWrapData | null> {
 export interface ThrowResult {
   sentenceId: string
   chainId: string
+  sentenceText: string
   mode: 'PULSE' | 'CHAIN'
   expiresAt: string
   initialRecipientCount: number
@@ -112,6 +113,7 @@ export async function throwSentence(text: string, mode: 'PULSE' | 'CHAIN'): Prom
 export interface WatchData {
   sentenceId: string
   chainId: string
+  sentenceText: string
   mode: 'PULSE' | 'CHAIN'
   status: string
   expiresAt: string

@@ -11,6 +11,8 @@ interface AppStore {
   // Active chain (sender view)
   activeChain: ThrowResult | null
   watchData: WatchData | null
+  // Sentence text survives setActiveChain(null) so EndChainScreen can still display it
+  lastSentenceText: string | null
 
   // Receive state
   pendingHop: PendingHop | null
@@ -45,6 +47,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
   error: null,
   activeChain: null,
   watchData: null,
+  lastSentenceText: null,
   pendingHop: null,
   dailyWrap: null,
   dailyWrapDismissed: false,
@@ -56,7 +59,10 @@ export const useAppStore = create<AppStore>((set, get) => ({
   setError: (error) => set({ error }),
 
   setActiveChain: (chain) => {
-    set({ activeChain: chain })
+    // Persist sentence text before possibly clearing the chain
+    const update: Partial<AppStore> = { activeChain: chain }
+    if (chain?.sentenceText) update.lastSentenceText = chain.sentenceText
+    set(update)
     if (chain) {
       AsyncStorage.setItem(ACTIVE_CHAIN_KEY, JSON.stringify(chain)).catch(() => null)
     } else {
@@ -64,7 +70,11 @@ export const useAppStore = create<AppStore>((set, get) => ({
     }
   },
 
-  setWatchData: (watchData) => set({ watchData }),
+  setWatchData: (watchData) => {
+    const update: Partial<AppStore> = { watchData }
+    if (watchData?.sentenceText) update.lastSentenceText = watchData.sentenceText
+    set(update)
+  },
   setPendingHop: (pendingHop) => set({ pendingHop }),
 
   setDailyWrap: (dailyWrap) => set({ dailyWrap, dailyWrapDismissed: false }),
@@ -84,6 +94,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
       error: null,
       activeChain: null,
       watchData: null,
+      lastSentenceText: null,
       pendingHop: null,
       dailyWrap: null,
       dailyWrapDismissed: false,
